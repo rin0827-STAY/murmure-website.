@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101516">
+<title>MURMURE — Archive</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101516;color:#d8dfdc;
+ font-family:Georgia,serif;
+}
+header{
+ text-align:center;padding:42px 15px 32px;
+ background:linear-gradient(180deg,#293638,#101516);
+}
+header img{
+ width:110px;height:110px;object-fit:cover;
+ border-radius:50%;border:1px solid #81918e;
+}
+h1{letter-spacing:9px;font-size:32px;font-weight:normal}
+header p,.subtitle{
+ color:#9aabaa;font:11px monospace;letter-spacing:3px;
+}
+main{max-width:760px;margin:auto;padding:20px}
+h2{
+ font-weight:normal;letter-spacing:4px;
+ font-size:20px;margin-top:40px;
+}
+.about{color:#b4c0bd;line-height:1.8;font-size:14px}
+.unit-banner{
+ width:100%;display:block;margin:20px 0;
+ border:1px solid #465453;
+}
+.member{
+ border:1px solid #354342;margin:10px 0;
+ background:#151d1e;
+}
+.member summary{
+ cursor:pointer;padding:17px;
+ font:12px monospace;letter-spacing:2px;
+ list-style:none;
+}
+.member summary:after{
+ content:"＋";float:right;color:#a2b5b1;
+}
+.member[open] summary:after{content:"－"}
+.details{padding:0 17px 18px}
+.details img{
+ width:100%;max-height:380px;
+ object-fit:cover;margin:5px 0 15px;
+}
+.details p{
+ font:12px monospace;color:#b8c5c1;line-height:2;
+}
+.record{
+ display:inline-block;margin-top:12px;
+ color:#9eb4b0;font:11px monospace;
+ letter-spacing:2px;cursor:pointer;
+ border-bottom:1px dotted;
+}
+.hidden-record{
+ display:none;color:#83918e;
+ font:10px monospace;margin-top:12px;
+}
+a{color:#b2c6c1}
+footer{
+ text-align:center;padding:40px 15px;
+ color:#788783;font:10px monospace;letter-spacing:2px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="assets/IMG_20261224_224028_413.jpeg" alt="MURMURE">
+<h1>MURMURE</h1>
+<p>BETWEEN REALITY AND FANTASY</p>
+</header>
+
+<main>
+
+<section>
+<h2>ABOUT US</h2>
+<p class="about">
+Murmure — кавер-группа с прототипом южнокорейской группы
+Stray Kids, которая обязательно сможет покорить вас своими
+навыками. И стоит на грани с реальностью и фантазией.
+</p>
+</section>
+
+<section>
+<h2>MURMURE</h2>
+<img class="unit-banner"
+src="assets/IMG_20261224_235701_492.jpeg"
+alt="Murmure banner">
+<div id="main-members"></div>
+</section>
+
+<section>
+<h2>MINI MURMURE</h2>
+<img class="unit-banner"
+src="assets/IMG_20261224_235701_087.jpeg"
+alt="Mini Murmure banner">
+<div id="mini-members"></div>
+</section>
+
+<section>
+<h2>NEWS & ANNOUNCEMENTS</h2>
+<p class="about">
+Следите за новостями и объявлениями группы
+в нашем Telegram-канале.
+</p>
+<p>
+<a href="https://t.me/Murmure_cvg" target="_blank">
+TELEGRAM CHANNEL ↗
+</a>
+</p>
+</section>
+
+</main>
+
+<footer>
+MURMURE ARCHIVE · ALL RECORDS ARE SUBJECT TO CHANGE
+</footer>
+
+<script>
+const members = [
+
+{
+name:"Kyumi",alias:"Кьюми",
+dob:"11.10.2010",line:"Vocal",
+prototype:"Bang Chan",unit:"Murmure",
+photo:"IMG_20261225_152257_443.jpeg"
+},
+
+{
+name:"Rin",alias:"Рин",
+dob:"27.08.2013",line:"All",
+prototype:"Lee Know",unit:"Murmure",
+photo:"IMG_20261225_152257_289.jpeg"
+},
+
+{
+name:"Kioto",alias:"Киото",
+dob:"06.03.2013",line:"Rap",
+prototype:"Changbin",unit:"Murmure",
+photo:"IMG_20261225_152256_652.jpeg"
+},
+
+{
+name:"Crispy",alias:"Криспи",
+dob:"20.02.2010",line:"All",
+prototype:"Hyunjin",unit:"Murmure",
+photo:"IMG_20261225_152257_436.jpeg"
+},
+
+{
+name:"Rináji",alias:"Ринаджи",
+dob:"10.10.2009",line:"All",
+prototype:"Han",unit:"Murmure",
+photo:"IMG_20261225_152256_713.jpeg"
+},
+
+{
+name:"Kiko",alias:"Кико",
+dob:"02.04.2013",line:"All",
+prototype:"Felix",unit:"Murmure",
+photo:"IMG_20261225_152257_066.jpeg"
+},
+
+{
+name:"Treemilliya",alias:"Тримиллия",
+dob:"28.11.2009",line:"Vocal",
+prototype:"Seungmin",unit:"Murmure",
+photo:"IMG_20261225_152256_726.jpeg"
+},
+
+{
+name:"Lin",alias:"Лин",
+dob:"13.05.2010",line:"All",
+prototype:"Jeongin (I.N)",unit:"Murmure",
+photo:"IMG_20261225_152256_866.jpeg"
+},
+
+{
+name:"Dess",alias:"Дэсс",
+dob:"07.07.2005",line:"Vocal",
+prototype:"Lee Know",unit:"Mini Murmure",
+photo:"IMG_20261225_152254_234.jpeg"
+},
+
+{
+name:"Hina",alias:"Хина",
+dob:"21.08.2012",line:"Rap",
+prototype:"Changbin",unit:"Mini Murmure",
+photo:"IMG_20261225_152253_739.jpeg"
+},
+
+{
+name:"Khaotan",alias:"Кхаотан",
+dob:"25.05.2009",line:"All",
+prototype:"Hyunjin",unit:"Mini Murmure",
+photo:"IMG_20261225_152253_476.jpeg"
+},
+
+{
+name:"Mineko",alias:"Минеко",
+dob:"22.03.2014",line:"Rap",
+prototype:"Han",unit:"Mini Murmure",
+photo:"IMG_20261225_152254_384.jpeg"
+}
+
+];
+
+function makeCard(person){
+
+const card=document.createElement("details");
+card.className="member";
+
+const summary=document.createElement("summary");
+summary.textContent=person.name.toUpperCase()+" / "+person.alias;
+
+const content=document.createElement("div");
+content.className="details";
+
+const img=document.createElement("img");
+img.src="assets/"+person.photo;
+img.alt=person.name;
+img.onerror=()=>img.style.display="none";
+
+content.appendChild(img);
+
+const info=document.createElement("p");
+
+info.innerHTML=
+"DATE OF BIRTH: "+person.dob+
+"<br>LINE: "+person.line+
+"<br>PROTOTYPE: "+person.prototype+
+"<br>UNIT: "+person.unit;
+
+content.appendChild(info);
+
+const button=document.createElement("span");
+button.className="record";
+button.textContent="UNIDENTIFIED RECORD";
+
+const hidden=document.createElement("div");
+hidden.className="hidden-record";
+hidden.textContent="ADDITIONAL INFORMATION NOT FOUND.";
+
+button.onclick=()=>{
+hidden.style.display=
+hidden.style.display==="block"?"none":"block";
+};
+
+content.append(button,hidden);
+card.append(summary,content);
+
+return card;
+}
+
+members.forEach(person=>{
+
+const target=
+person.unit==="Murmure"
+?document.getElementById("main-members")
+:document.getElementById("mini-members");
+
+target.appendChild(makeCard(person));
+
+});
+
+</script>
+</body>
+</html>
