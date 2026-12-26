@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MURMURE — Between reality and fantasy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101516;color:#d8dfdc;font-family:Georgia,serif}
+header{text-align:center;padding:45px 18px 30px;background:linear-gradient(180deg,#263335,#101516)}
+header img{width:105px;height:105px;object-fit:cover;border-radius:50%;border:1px solid #849494}
+h1{letter-spacing:9px;font-size:32px;font-weight:normal}
+header p,.subtitle{color:#9aabaa;font:11px monospace;letter-spacing:3px}
+main{max-width:760px;margin:auto;padding:20px}
+h2{font-weight:normal;letter-spacing:4px;font-size:20px;margin-top:38px}
+.about{color:#b4c0bd;line-height:1.8;font-size:14px}
+.unit-banner{width:100%;display:block;margin:20px 0 15px;border:1px solid #465453}
+.member{border:1px solid #354342;margin:10px 0;background:#151d1e}
+.member summary{cursor:pointer;padding:17px;font:12px monospace;letter-spacing:2px;list-style:none}
+.member summary:after{content:"＋";float:right;color:#a2b5b1}
+.member[open] summary:after{content:"－"}
+.details{padding:0 17px 18px}
+.details img{width:100%;max-height:330px;object-fit:cover;margin:5px 0 15px}
+.details p{font:12px monospace;color:#b8c5c1;line-height:1.9}
+.record{display:inline-block;margin-top:12px;color:#9eb4b0;font:11px monospace;letter-spacing:2px;cursor:pointer;border-bottom:1px dotted}
+.hidden-record{display:none;color:#83918e;font:10px monospace;margin-top:12px}
+a{color:#b2c6c1}
+footer{text-align:center;padding:40px 15px;color:#788783;font:10px monospace;letter-spacing:2px}
+</style>
+</head>
+<body>
+
+<header>
+<img src="assets/avatar.jpg" alt="MURMURE">
+<h1>MURMURE</h1>
+<p>BETWEEN REALITY AND FANTASY</p>
+</header>
+
+<main>
+<section>
+<h2>ABOUT US</h2>
+<p class="about">
+Murmure — кавер-группа с прототипом южнокорейской группы Stray Kids,
+которая обязательно сможет покорить вас своими навыками.
+И стоит на грани с реальностью и фантазией.
+</p>
+</section>
+
+<section>
+<h2>MURMURE</h2>
+<img class="unit-banner" src="assets/murmure-banner.jpg" alt="Murmure unit banner">
+<div id="main-members"></div>
+</section>
+
+<section>
+<h2>MINI MURMURE</h2>
+<img class="unit-banner" src="assets/mini-murmure-banner.jpg" alt="Mini Murmure unit banner">
+<div id="mini-members"></div>
+</section>
+
+<section>
+<h2>NEWS & ANNOUNCEMENTS</h2>
+<p class="about">Следите за новостями и объявлениями группы в нашем Telegram-канале.</p>
+<p><a href="https://t.me/Murmure_cvg" target="_blank">TELEGRAM CHANNEL ↗</a></p>
+</section>
+</main>
+
+<footer>
+MURMURE ARCHIVE · ALL RECORDS ARE SUBJECT TO CHANGE
+</footer>
+
+<script>
+const members = [
+{name:"Kyumi",alias:"Кьюми",dob:"11.10.2010",line:"Vocal",prototype:"Bang Chan",unit:"Murmure",photo:"kyumi.jpg"},
+{name:"Rin",alias:"Рин",dob:"27.08.2013",line:"All",prototype:"Lee Know",unit:"Murmure",photo:"rin.jpg"},
+{name:"Kioto",alias:"Киото",dob:"06.03.2013",line:"Rap",prototype:"Changbin",unit:"Murmure",photo:"kioto.jpg"},
+{name:"Crispy",alias:"Криспи",dob:"20.02.2010",line:"All",prototype:"Hyunjin",unit:"Murmure",photo:"crispy.jpg"},
+{name:"Rináji",alias:"Ринаджи",dob:"10.10.2009",line:"All",prototype:"Han",unit:"Murmure",photo:"rinaji.jpg"},
+{name:"Kiko",alias:"Кико",dob:"02.04.2013",line:"All",prototype:"Felix",unit:"Murmure",photo:"kiko.jpg"},
+{name:"Treemilliya",alias:"Тримиллия",dob:"28.11.2009",line:"Vocal",prototype:"Seungmin",unit:"Murmure",photo:"treemilliya.jpg"},
+{name:"Lin",alias:"Лин",dob:"13.05.2010",line:"All",prototype:"Jeongin (I.N)",unit:"Murmure",photo:"lin.jpg"},
+{name:"Dess",alias:"Дэсс",dob:"07.07.2005",line:"Vocal",prototype:"Lee Know",unit:"Mini Murmure",photo:"dess.jpg"},
+{name:"Hina",alias:"Хина",dob:"21.08.2012",line:"Rap",prototype:"Changbin",unit:"Mini Murmure",photo:"hina.jpg"},
+{name:"Khaotan",alias:"Кхаотан",dob:"25.05.2009",line:"All",prototype:"Hyunjin",unit:"Mini Murmure",photo:"khaotan.jpg"},
+{name:"Mineko",alias:"Минеко",dob:"22.03.2014",line:"Rap",prototype:"Han",unit:"Mini Murmure",photo:"mineko.jpg"}
+];
+
+function makeCard(person){
+const card=document.createElement("details");
+card.className="member";
+const summary=document.createElement("summary");
+summary.textContent=person.name.toUpperCase()+" / "+person.alias;
+const content=document.createElement("div");
+content.className="details";
+const img=document.createElement("img");
+img.src="assets/"+person.photo;
+img.alt=person.name;
+img.onerror=()=>img.style.display="none";
+content.appendChild(img);
+const info=document.createElement("p");
+info.innerHTML=
+"DATE OF BIRTH: "+person.dob+
+"<br>LINE: "+person.line+
+"<br>PROTOTYPE: "+person.prototype+
+"<br>UNIT: "+person.unit;
+content.appendChild(info);
+const button=document.createElement("span");
+button.className="record";
+button.textContent="UNIDENTIFIED RECORD";
+const hidden=document.createElement("div");
+hidden.className="hidden-record";
+hidden.textContent="ADDITIONAL INFORMATION NOT FOUND.";
+button.onclick=()=>hidden.style.display=
+hidden.style.display==="block"?"none":"block";
+content.append(button,hidden);
+card.append(summary,content);
+return card;
+}
+
+members.forEach(person=>{
+const target=person.unit==="Murmure"?
+document.getElementById("main-members"):
+document.getElementById("mini-members");
+target.appendChild(makeCard(person));
+});
+</script>
+</body>
+</html>
