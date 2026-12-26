@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,273 +7,708 @@
 <title>MURMURE — Archive</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#101516;color:#d8dfdc;
- font-family:Georgia,serif;
+:root {
+  --bg: #101516;
+  --panel: #151d1e;
+  --panel-light: #1b2627;
+  --text: #d8dfdc;
+  --muted: #9aabaa;
+  --line: #354342;
+  --accent: #a2b5b1;
 }
-header{
- text-align:center;padding:42px 15px 32px;
- background:linear-gradient(180deg,#293638,#101516);
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
-header img{
- width:110px;height:110px;object-fit:cover;
- border-radius:50%;border:1px solid #81918e;
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, serif;
 }
-h1{letter-spacing:9px;font-size:32px;font-weight:normal}
-header p,.subtitle{
- color:#9aabaa;font:11px monospace;letter-spacing:3px;
+
+a {
+  color: var(--accent);
+  text-decoration: none;
 }
-main{max-width:760px;margin:auto;padding:20px}
-h2{
- font-weight:normal;letter-spacing:4px;
- font-size:20px;margin-top:40px;
+
+a:hover {
+  color: #e0eeea;
 }
-.about{color:#b4c0bd;line-height:1.8;font-size:14px}
-.unit-banner{
- width:100%;display:block;margin:20px 0;
- border:1px solid #465453;
+
+/* NAVIGATION */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  padding: 17px 12px;
+  background: rgba(16, 21, 22, .94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
 }
-.member{
- border:1px solid #354342;margin:10px 0;
- background:#151d1e;
+
+nav a {
+  font: 10px monospace;
+  letter-spacing: 3px;
+  color: #aab8b5;
 }
-.member summary{
- cursor:pointer;padding:17px;
- font:12px monospace;letter-spacing:2px;
- list-style:none;
+
+nav a:hover {
+  color: white;
 }
-.member summary:after{
- content:"＋";float:right;color:#a2b5b1;
+
+/* HERO */
+
+.hero {
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 55px 20px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(93, 117, 113, .22),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #293638, #101516 90%);
 }
-.member[open] summary:after{content:"－"}
-.details{padding:0 17px 18px}
-.details img{
- width:100%;max-height:380px;
- object-fit:cover;margin:5px 0 15px;
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      #d8dfdc 4px
+    );
 }
-.details p{
- font:12px monospace;color:#b8c5c1;line-height:2;
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
 }
-.record{
- display:inline-block;margin-top:12px;
- color:#9eb4b0;font:11px monospace;
- letter-spacing:2px;cursor:pointer;
- border-bottom:1px dotted;
+
+.hero-avatar {
+  width: 105px;
+  height: 105px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid #81918e;
+  margin-bottom: 25px;
+  filter: saturate(.75);
 }
-.hidden-record{
- display:none;color:#83918e;
- font:10px monospace;margin-top:12px;
+
+.hero h1 {
+  font-size: clamp(42px, 12vw, 76px);
+  font-weight: normal;
+  letter-spacing: 13px;
+  margin: 0 0 15px;
 }
-a{color:#b2c6c1}
-footer{
- text-align:center;padding:40px 15px;
- color:#788783;font:10px monospace;letter-spacing:2px;
+
+.hero-subtitle {
+  color: #a8b7b3;
+  font: 10px monospace;
+  letter-spacing: 4px;
+}
+
+.hero-description {
+  max-width: 430px;
+  margin: 30px auto;
+  color: #aab8b5;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 14px 22px;
+  border: 1px solid #718581;
+  color: #d8dfdc;
+  font: 10px monospace;
+  letter-spacing: 2px;
+  transition: .25s;
+}
+
+.hero-button:hover {
+  background: #d8dfdc;
+  color: #101516;
+}
+
+.archive-status {
+  margin-top: 55px;
+  color: #71817e;
+  font: 9px monospace;
+  letter-spacing: 3px;
+}
+
+/* MAIN */
+
+main {
+  max-width: 800px;
+  margin: auto;
+  padding: 25px 20px 50px;
+}
+
+section {
+  padding-top: 65px;
+  scroll-margin-top: 65px;
+}
+
+.section-number {
+  color: #71817e;
+  font: 10px monospace;
+  letter-spacing: 3px;
+}
+
+h2 {
+  font-size: 23px;
+  font-weight: normal;
+  letter-spacing: 4px;
+  margin: 12px 0 25px;
+}
+
+.about {
+  color: #b4c0bd;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.section-note {
+  margin-top: 25px;
+  padding: 15px;
+  border-left: 1px solid #718581;
+  color: #84938f;
+  font: 10px monospace;
+  line-height: 1.9;
+  letter-spacing: 1px;
+}
+
+/* MEMBERS */
+
+.archive-count {
+  color: #8d9d99;
+  font: 10px monospace;
+  letter-spacing: 2px;
+  margin: 25px 0;
+}
+
+.unit-title {
+  margin-top: 55px;
+  font-size: 17px;
+  letter-spacing: 4px;
+  font-weight: normal;
+}
+
+.unit-banner {
+  width: 100%;
+  display: block;
+  margin: 20px 0;
+  border: 1px solid #465453;
+  filter: saturate(.8);
+}
+
+.member {
+  border: 1px solid var(--line);
+  margin: 10px 0;
+  background: var(--panel);
+  transition: background .25s;
+}
+
+.member:hover,
+.member[open] {
+  background: var(--panel-light);
+}
+
+.member summary {
+  cursor: pointer;
+  padding: 19px 17px;
+  font: 11px monospace;
+  letter-spacing: 2px;
+  list-style: none;
+  color: #c5d0cc;
+}
+
+.member summary::-webkit-details-marker {
+  display: none;
+}
+
+.member summary::after {content: "＋";
+  float: right;
+  color: var(--accent);
+}
+
+.member[open] summary::after {
+  content: "－";
+}
+
+.details {
+  padding: 0 17px 20px;
+  animation: appear .3s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.details img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  display: block;
+  margin: 5px 0 18px;
+  border: 1px solid #354342;
+}
+
+.details p {
+  font: 11px monospace;
+  color: #b8c5c1;
+  line-height: 2.2;
+  letter-spacing: .5px;
+}
+
+.record {
+  display: inline-block;
+  margin-top: 15px;
+  color: #9eb4b0;
+  font: 10px monospace;
+  letter-spacing: 2px;
+  cursor: pointer;
+  border-bottom: 1px dotted;
+  padding-bottom: 4px;
+}
+
+.hidden-record {
+  display: none;
+  color: #83918e;
+  font: 10px monospace;
+  margin-top: 15px;
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 14px 18px;
+  border: 1px solid #526461;
+  font: 10px monospace;
+  letter-spacing: 2px;
+  transition: .25s;
+}
+
+.contact-link:hover {
+  background: #d8dfdc;
+  color: #101516;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 45px 15px;
+  border-top: 1px solid #293536;
+  color: #788783;
+  font: 9px monospace;
+  letter-spacing: 2px;
+  line-height: 2.2;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  nav {
+    gap: 20px;
+  }
+
+  nav a {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .hero {
+    min-height: 82vh;
+  }
+
+  .hero h1 {
+    letter-spacing: 8px;
+  }
+
+  main {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .member summary {
+    font-size: 10px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<img src="assets/IMG_20261224_224028_413.jpeg" alt="MURMURE">
-<h1>MURMURE</h1>
-<p>BETWEEN REALITY AND FANTASY</p>
+<nav>
+  <a href="#about">ABOUT</a>
+  <a href="#members">MEMBERS</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+
+<header class="hero">
+
+  <div class="hero-content">
+
+    <img
+      class="hero-avatar"
+      src="assets/IMG_20261224_224028_413.jpeg"
+      alt="MURMURE"
+    >
+
+    <h1>MURMURE</h1>
+
+    <p class="hero-subtitle">
+      BETWEEN REALITY AND FANTASY
+    </p>
+
+    <p class="hero-description">
+      A place between reality and fantasy.
+      Some records are complete.
+      Others are still waiting to be found.
+    </p>
+
+    <div class="hero-buttons">
+      <a class="hero-button" href="#members">
+        OPEN THE ARCHIVE
+      </a>
+
+      <a class="hero-button" href="#contact">
+        CONTACT
+      </a>
+    </div>
+
+    <div class="archive-status">
+      ARCHIVE STATUS: 12 / 12 FILES AVAILABLE
+    </div>
+
+  </div>
 </header>
 
 <main>
 
-<section>
-<h2>ABOUT US</h2>
-<p class="about">
-Murmure — кавер-группа с прототипом южнокорейской группы
-Stray Kids, которая обязательно сможет покорить вас своими
-навыками. И стоит на грани с реальностью и фантазией.
-</p>
-</section>
+  <!-- ABOUT -->
 
-<section>
-<h2>MURMURE</h2>
-<img class="unit-banner"
-src="assets/IMG_20261224_235701_492.jpeg"
-alt="Murmure banner">
-<div id="main-members"></div>
-</section>
+  <section id="about">
 
-<section>
-<h2>MINI MURMURE</h2>
-<img class="unit-banner"
-src="assets/IMG_20261224_235701_087.jpeg"
-alt="Mini Murmure banner">
-<div id="mini-members"></div>
-</section>
+    <div class="section-number">
+      01 / INTRODUCTION
+    </div>
 
-<section>
-<h2>NEWS & ANNOUNCEMENTS</h2>
-<p class="about">
-Следите за новостями и объявлениями группы
-в нашем Telegram-канале.
-</p>
-<p>
-<a href="https://t.me/Murmure_cvg" target="_blank">
-TELEGRAM CHANNEL ↗
-</a>
-</p>
-</section>
+    <h2>ABOUT US</h2>
+
+    <p class="about">
+      Murmure — кавер-группа с прототипом южнокорейской группы
+      Stray Kids, которая обязательно сможет покорить вас своими
+      навыками. И стоит на грани с реальностью и фантазией.
+    </p>
+
+    <div class="section-note">
+      THIS ARCHIVE CONTAINS RECORDS OF ALL CURRENT MEMBERS.
+      SOME DETAILS MAY CHANGE.
+    </div>
+
+  </section>
+
+  <!-- MEMBERS -->
+
+  <section id="members">
+
+    <div class="section-number">
+      02 / RECOVERED IDENTITIES
+    </div>
+
+    <h2>MEMBERS ARCHIVE</h2>
+
+    <div class="archive-count">
+      12 / 12 FILES AVAILABLE
+    </div>
+
+    <h3 class="unit-title">MURMURE</h3>
+
+    <img
+      class="unit-banner"
+      src="assets/IMG_20261224_235701_492.jpeg"
+      alt="Murmure banner"
+    >
+
+    <div id="main-members"></div>
+
+    <h3 class="unit-title">MINI MURMURE</h3>
+
+    <img
+      class="unit-banner"
+      src="assets/IMG_20261224_235701_087.jpeg"
+      alt="Mini Murmure banner"
+    >
+
+    <div id="mini-members"></div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="section-number">
+      03 / EXTERNAL CONNECTIONS
+    </div>
+
+    <h2>CONTACT</h2>
+
+    <p class="about">
+      Следите за новостями и объявлениями группы
+      в нашем Telegram-канале.
+    </p>
+
+    <a
+      class="contact-link"
+      href="https://t.me/Murmure_cvg"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      OFFICIAL TELEGRAM CHANNEL ↗
+    </a>
+
+  </section>
 
 </main>
 
 <footer>
-MURMURE ARCHIVE · ALL RECORDS ARE SUBJECT TO CHANGE
+  MURMURE ARCHIVE · ALL RECORDS ARE SUBJECT TO CHANGE
 </footer>
 
 <script>
+
 const members = [
 
-{
-name:"Kyumi",alias:"Кьюми",
-dob:"11.10.2010",line:"Vocal",
-prototype:"Bang Chan",unit:"Murmure",
-photo:"IMG_20261225_152257_443.jpeg"
-},
+  {
+    name: "Kyumi",
+    alias: "Кьюми",
+    dob: "11.10.2010",
+    line: "Vocal",
+    prototype: "Bang Chan",
+    unit: "Murmure",
+    photo: "IMG_20261225_152257_443.jpeg"
+  },
 
-{
-name:"Rin",alias:"Рин",
-dob:"27.08.2013",line:"All",
-prototype:"Lee Know",unit:"Murmure",
-photo:"IMG_20261225_152257_289.jpeg"
-},
+  {
+    name: "Rin",
+    alias: "Рин",
+    dob: "27.08.2013",
+    line: "All",
+    prototype: "Lee Know",
+    unit: "Murmure",
+    photo: "IMG_20261225_152257_289.jpeg"
+  },
 
-{
-name:"Kioto",alias:"Киото",
-dob:"06.03.2013",line:"Rap",
-prototype:"Changbin",unit:"Murmure",
-photo:"IMG_20261225_152256_652.jpeg"
-},
+  {
+    name: "Kioto",
+    alias: "Киото",
+    dob: "06.03.2013",
+    line: "Rap",
+    prototype: "Changbin",
+    unit: "Murmure",
+    photo: "IMG_20261225_152256_652.jpeg"
+  },
 
-{
-name:"Crispy",alias:"Криспи",
-dob:"20.02.2010",line:"All",
-prototype:"Hyunjin",unit:"Murmure",
-photo:"IMG_20261225_152257_436.jpeg"
-},
+  {
+    name: "Crispy",
+    alias: "Криспи",
+    dob: "20.02.2010",
+    line: "All",
+    prototype: "Hyunjin",
+    unit: "Murmure",
+    photo: "IMG_20261225_152257_436.jpeg"
+  },
 
-{
-name:"Rináji",alias:"Ринаджи",
-dob:"10.10.2009",line:"All",
-prototype:"Han",unit:"Murmure",
-photo:"IMG_20261225_152256_713.jpeg"
-},
+  {
+    name: "Rináji",
+    alias: "Ринаджи",
+    dob: "10.10.2009",
+    line: "All",
+    prototype: "Han",
+    unit: "Murmure",
+    photo: "IMG_20261225_152256_713.jpeg"
+  },
 
-{
-name:"Kiko",alias:"Кико",
-dob:"02.04.2013",line:"All",
-prototype:"Felix",unit:"Murmure",
-photo:"IMG_20261225_152257_066.jpeg"
-},
+  {
+    name: "Kiko",
+    alias: "Кико",
+    dob: "02.04.2013",
+    line: "All",
+    prototype: "Felix",
+    unit: "Murmure",
+    photo: "IMG_20261225_152257_066.jpeg"
+  },
 
-{
-name:"Treemilliya",alias:"Тримиллия",
-dob:"28.11.2009",line:"Vocal",
-prototype:"Seungmin",unit:"Murmure",
-photo:"IMG_20261225_152256_726.jpeg"
-},
+  {
+    name: "Treemilliya",
+    alias: "Тримиллия",
+    dob: "28.11.2009",
+    line: "Vocal",
+    prototype: "Seungmin",
+    unit: "Murmure",
+    photo: "IMG_20261225_152256_726.jpeg"
+  },
 
-{
-name:"Lin",alias:"Лин",
-dob:"13.05.2010",line:"All",
-prototype:"Jeongin (I.N)",unit:"Murmure",
-photo:"IMG_20261225_152256_866.jpeg"
-},
+  {
+    name: "Lin",
+    alias: "Лин",
+    dob: "13.05.2010",
+    line: "All",
+    prototype: "Jeongin (I.N)",
+    unit: "Murmure",
+    photo: "IMG_20261225_152256_866.jpeg"
+  },
 
-{
-name:"Dess",alias:"Дэсс",
-dob:"07.07.2005",line:"Vocal",
-prototype:"Lee Know",unit:"Mini Murmure",
-photo:"IMG_20261225_152254_234.jpeg"
-},
+  {
+    name: "Dess",
+    alias: "Дэсс",
+    dob: "07.07.2005",
+    line: "Vocal",
+    prototype: "Lee Know",
+    unit: "Mini Murmure",
+    photo: "IMG_20261225_152254_234.jpeg"
+  },
 
-{
-name:"Hina",alias:"Хина",
-dob:"21.08.2012",line:"Rap",
-prototype:"Changbin",unit:"Mini Murmure",
-photo:"IMG_20261225_152253_739.jpeg"
-},
+  {
+    name: "Hina",
+    alias: "Хина",
+    dob: "21.08.2012",
+    line: "Rap",
+    prototype: "Changbin",
+    unit: "Mini Murmure",
+    photo: "IMG_20261225_152253_739.jpeg"
+  },
 
-{
-name:"Khaotan",alias:"Кхаотан",
-dob:"25.05.2009",line:"All",
-prototype:"Hyunjin",unit:"Mini Murmure",
-photo:"IMG_20261225_152253_476.jpeg"
-},
+  {
+    name: "Khaotan",
+    alias: "Кхаотан",
+    dob: "25.05.2009",
+    line: "All",
+    prototype: "Hyunjin",
+    unit: "Mini Murmure",
+    photo: "IMG_20261225_152253_476.jpeg"
+  },
 
-{
-name:"Mineko",alias:"Минеко",
-dob:"22.03.2014",line:"Rap",
-prototype:"Han",unit:"Mini Murmure",
-photo:"IMG_20261225_152254_384.jpeg"
-}
+  {
+    name: "Mineko",
+    alias: "Минеко",
+    dob: "22.03.2014",
+    line: "Rap",
+    prototype: "Han",
+    unit: "Mini Murmure",
+    photo: "IMG_20261225_152254_384.jpeg"
+  }
 
 ];
 
-function makeCard(person){
+function makeCard(person) {
 
-const card=document.createElement("details");
-card.className="member";
+  const card = document.createElement("details");
+  card.className = "member";
 
-const summary=document.createElement("summary");
-summary.textContent=person.name.toUpperCase()+" / "+person.alias;
+  const summary = document.createElement("summary");
+  summary.textContent =
+    person.name.toUpperCase() + " / " + person.alias;
 
-const content=document.createElement("div");
-content.className="details";
+  const content = document.createElement("div");
+  content.className = "details";
 
-const img=document.createElement("img");
-img.src="assets/"+person.photo;
-img.alt=person.name;
-img.onerror=()=>img.style.display="none";
+  const img = document.createElement("img");
+  img.src = "assets/" + person.photo;
+  img.alt = person.name;
 
-content.appendChild(img);
+  img.onerror = () => {
+    img.style.display = "none";
+  };
 
-const info=document.createElement("p");
+  content.appendChild(img);
 
-info.innerHTML=
-"DATE OF BIRTH: "+person.dob+
-"<br>LINE: "+person.line+
-"<br>PROTOTYPE: "+person.prototype+
-"<br>UNIT: "+person.unit;
+  const info = document.createElement("p");
 
-content.appendChild(info);
+  info.innerHTML =
+    "DATE OF BIRTH: " + person.dob +
+    "<br>LINE: " + person.line +
+    "<br>PROTOTYPE: " + person.prototype +
+    "<br>UNIT: " + person.unit;
 
-const button=document.createElement("span");
-button.className="record";
-button.textContent="UNIDENTIFIED RECORD";
+  content.appendChild(info);
 
-const hidden=document.createElement("div");
-hidden.className="hidden-record";
-hidden.textContent="ADDITIONAL INFORMATION NOT FOUND.";
+  const button = document.createElement("span");
+  button.className = "record";
+  button.textContent = "UNIDENTIFIED RECORD";
 
-button.onclick=()=>{
-hidden.style.display=
-hidden.style.display==="block"?"none":"block";
-};
+  const hidden = document.createElement("div");
+  hidden.className = "hidden-record";
+  hidden.textContent =
+    "ADDITIONAL INFORMATION NOT FOUND.";
 
-content.append(button,hidden);
-card.append(summary,content);
+  button.onclick = () => {
+    hidden.style.display =
+      hidden.style.display === "block" ? "none" : "block";
+  };
 
-return card;
+  content.append(button, hidden);
+  card.append(summary, content);
+
+  return card;
 }
 
-members.forEach(person=>{
+members.forEach(person => {
 
-const target=
-person.unit==="Murmure"
-?document.getElementById("main-members")
-:document.getElementById("mini-members");
+  const target =
+    person.unit === "Murmure"
+      ? document.getElementById("main-members")
+      : document.getElementById("mini-members");
 
-target.appendChild(makeCard(person));
+  target.appendChild(makeCard(person));
 
 });
 
 </script>
+
 </body>
 </html>
